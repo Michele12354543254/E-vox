@@ -1,7 +1,5 @@
-# -------------------------------------------------
-# 🧪 CONNESSIONE DB DI TEST (DEBUG)
-# -------------------------------------------------
-# Usare SOLO per verificare problemi di variabili d'ambiente
+
+#  CONNESSIONE DB DI TEST 
 #
 # with psycopg2.connect(   
 #     database="NOME_DATABASE",
@@ -9,9 +7,9 @@
 #     password="PASSWORD_REALE"
 # ) as conn:
 #     pass
-#-------------------------------------------------
-# 🟢 CONNESSIONE DB PER PRODUZIONE
-# -------------------------------------------------
+
+#  CONNESSIONE DB PER PRODUZIONE
+
 # with psycopg2.connect(
 #    host= os.getenv("DB_HOST", "localhost"),
 #    database=os.getenv("DB_NAME"),
@@ -347,7 +345,7 @@ def candidato():
 
 @app.route('/risultati', methods=['GET'])
 def risultati():
-    # --- Controllo orario di chiusura del voto ---
+    #  Controllo orario di chiusura del voto 
     ora_corrente = datetime.now().time()
     giorno_corrente = date.today()
     inizio_voto = time(8, 0)
@@ -359,7 +357,7 @@ def risultati():
         flash("I risultati saranno visibili solo dopo la chiusura del seggio", 'errore')
         return redirect(url_for('homepage'))
     
-    # --- Mostra i risultati ---
+    #  Mostra i risultati 
     rappresentanti = show_results()
     if not rappresentanti:
         flash('Nessun voto registrato.', 'info')
@@ -374,26 +372,11 @@ def risultati():
 def ratelimit_handler(e):
     return render_template('429.html'), 429
 
-
-
-# -------------------------------------------------
-# 🚀 AVVIO SERVER
-# -------------------------------------------------
 if __name__ == '__main__':
 
-    # ==============================
-    # 🟢 MODALITÀ SVILUPPO 
-    # ==============================
-    # Usa questa modalità per:
-    # - sviluppo locale
-    # - debug
-    # - test rapidi
-    #
-    # Vantaggi:
-    # - ricaricamento automatico
-    # - debug dettagliato
-    #
-    # ⚠️ NON USARE IN PRODUZIONE
+
+    #  SVILUPPO 
+
     #
     app.run(
         host='127.0.0.1',
@@ -401,15 +384,11 @@ if __name__ == '__main__':
         debug=True
     )
 
-    # ==============================
-    # 🔴 MODALITÀ PRODUZIONE (Cloudflare / HTTPS)
-    # ==============================
-    # Usa questa modalità quando:
-    # - sei dietro Cloudflare
-    # - usi HTTPS
-    # - vuoi maggiore stabilità
-    #
+
+    #  PRODUZIONE 
+
     # Avvio con Waitress
+    
     #from waitress import serve
     #serve(
     #    app,

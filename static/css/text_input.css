@@ -56,11 +56,11 @@
 /* Media query per smartphone */
 @media (max-width: 600px) {
     .form-container {
-        padding: 20px 15px;       /* meno padding su mobile */
+        padding: 20px 15px;       
     }
 
     .text_input {
-        font-size: 14px;           /* font leggermente più piccolo */
-        padding: 10px 12px;        /* input più compatti */
+        font-size: 14px;           
+        padding: 10px 12px;        
     }
 }
