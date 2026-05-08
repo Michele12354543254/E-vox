@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/titolo.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/background.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/text_input.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/lista.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/img-candidati.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/button.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/success.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/error.css') }}">  
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/info.css') }}">
+    
+    <script src="{{url_for('static', filename='js/flash.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/togglemenu.js') }}"></script>
+
+    <title>Elenco candidati a rappresentanti d'Istituto</title>
+
+</head>
+<body>
+<!-- Navbar -->
+    <div class="striscia">
+        <div class="navbar" id="navbar">
+            <div class="nav-left">
+                <img src="{{ url_for('static', filename='img/logo1.png') }}" class="nav-logo" alt="logo">
+                <div class="nav-overlay-text">E-VOX</div>
+            </div>
+
+    <div class="nav-links">
+        <a href="{{url_for('homepage')}}">Homepage</a>
+        <a href="{{ url_for('candidates') }}">Candidati</a>
+        <a href="{{ url_for('risultati') }}">Risultati</a>
+    </div>
+</div>
+
+            <!-- Pulsante hamburger -->
+            <button class="hamburger" onclick="toggleMenu()">☰</button>
+        </div>
+    </div>
+
+    <!-- Menu mobile a comparsa -->
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="{{url_for('homepage')}}">Homepage</a>
+        <a href="{{ url_for('candidates') }}">Candidati</a>
+        <a href="{{ url_for('risultati') }}">Risultati</a>
+    </div>
+    <h1 class="titolo">CANDIDATI</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="{{ category }}-box" id="{{ category }}-box">
+                {{ message }}
+                <button class="close-btn">X</button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        {% if tempo %}
+            <div class="container-liste">
+                {% for id_lista, nome_lista in liste %}
+                    <div class="box-lista">
+                        <h2 class="titolo-lista">
+                            {{ nome_lista }}
+                        </h2>
+                        <ul class="lista">
+                            {% for NAME, PROGRAM, lista in elementi %}
+                                {% if lista == id_lista %}
+                                    <li>
+                                        <div class="candidati">
+                                                <a class="testo-lista" href="{{ url_for('candidato', nome=NAME, programma=PROGRAM) }}">{{ NAME }}</a>
+                                        </div>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="container-liste">
+                {% for id_lista, nome_lista in liste %}
+                    <div class="box-lista">
+                        <h2 class = "titolo-lista"> 
+                            <label>{{ nome_lista }}</label>
+                            <input type="checkbox" name="lista" value="{{ id_lista }}">
+                        </h2>
+                        <ul class="lista">
+                            {% for NAME, _, lista in elementi %}
+                                {% if lista == id_lista %}
+                                    <li>
+                                        <div class="candidati">
+                                            <label>
+                                                <input type="checkbox" name="candidato" value="{{ NAME }}">
+                                                {{ NAME }}
+                                            </label>
+                                        </div>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="button-container">
+                <button class="button" type="submit">Invia voto</button>
+            </div>
+        {% endif %}
+    </form>
+</body>
+</html>

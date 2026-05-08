@@ -1,0 +1,7 @@
+url: http://localhost:5000
+tunnel: votazione
+credentials-file: C:\Users\Utente\.cloudflared\votazione.json
+ingress:
+  -hostname: votazione.evoxconsulting.org
+  service: http://localhost:5000
+  -service: http_status:404

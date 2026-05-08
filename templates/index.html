@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Sito web per rappresentanti di Istituto</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/button.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/titolo.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/background.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/text_input.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/form.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/success.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/error.css') }}">  
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/info.css') }}">     
+
+    <script src="{{ url_for('static', filename='js/authentication.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/togglemenu.js') }}"></script>
+    <script src="{{url_for('static', filename='js/flash.js')}}"></script>
+</head>
+
+<body>
+        <!-- Navbar -->
+    <div class="striscia">
+        <div class="navbar" id="navbar">
+            <div class="nav-left">
+                <img src="{{ url_for('static', filename='img/logo1.png') }}" class="nav-logo" alt="logo">
+                <div class="nav-overlay-text">E-VOX</div>
+            </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('candidates') }}">Candidati</a>
+        <a href="{{ url_for('risultati') }}">Risultati</a>
+    </div>
+</div>
+
+            <!-- Pulsante hamburger -->
+            <button class="hamburger">☰</button>
+        </div>
+    </div>
+
+    <!-- Menu mobile a comparsa -->
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="{{url_for('homepage')}}">Homepage</a>
+        <a href="{{ url_for('candidates') }}">Candidati</a>
+        <a href="{{ url_for('risultati') }}">Risultati</a>
+    </div>
+    <!-- Messaggi flash -->
+    <div class="messages-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}-box">
+                        {{ message }}
+                        <button class="close-btn" id="Flash-btn-{{ category }}">X</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Titolo e descrizione -->
+    <h1 class="titolo">Elezioni dei rappresentanti</h1>
+    <div class="con-box">
+        <div class="testo">
+            In questo sito puoi conoscere i candidati, esprimere il tuo voto in modo semplice e sicuro e consultare i risultati aggiornati in tempo reale con tabelle e grafici intuitivi.
+        </div>
+    </div>
+
+    <div class="contenitore">
+        <div class="overlay-strip"></div>
+
+        <div class="button-container">
+            <button class="button" id="ShowFormbtn">Registrati</button>
+            <button class="buttonBack" id="back">Indietro</button>
+            <button class="button" id="ShowLogin">Login</button>
+        </div>
+
+        <!-- FORM REGISTRAZIONE -->
+        <div class="registration">
+            <form id="registration" method="POST" action="{{ url_for('homepage') }}">
+                <div class="form-container">
+                    <input type="hidden" name="form_type" value="registration">
+
+                    <label for="email" class="testo-login">Inserisci la tua mail:</label>
+                    <input type="email" id="email" name="email" class="text_input" placeholder="es. esempio@mail.com" required><br>
+
+                    <label for="nome" class="testo-login">Inserisci il tuo nome utente:</label>
+                    <input type="text" id="nome" name="nome" class="text_input" placeholder="Il tuo nome utente" required><br>
+
+                    <label for="password" class="testo-login">Inserisci la tua password:</label>
+                    <input type="password" id="password" name="password" class="text_input" placeholder="Password" required><br>
+
+                    <button type="submit" class="button">Registrati</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- FORM LOGIN -->
+        <div class="login">
+            <form id="login" method="POST" action="{{ url_for('homepage') }}">
+                <div class="form-container">
+                    <input type="hidden" name="form_type" value="login">
+
+                    <label for="login_nome" class="testo-login">Inserisci la tua nome utente:</label>
+                    <input type="text" id="login_nome" name="login_nome" class="text_input" placeholder="Il tuo nome utente" required>
+
+                    <label for="login_password" class="testo-login">Inserisci la tua password:</label>
+                    <input type="password" id="login_password" name="login_password" class="text_input" placeholder="Password" required>
+
+                    <button type="submit" class="button">Login</button>
+                </div>
+            </form>
+        </div>
+</body>
+</html>

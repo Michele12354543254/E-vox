@@ -1,0 +1,16 @@
+.registration{
+    display: none;
+}
+.registrationFinal{
+    display: block !important;
+}
+.login{
+    display: none;
+}
+.loginFinal{
+    display: block !important;
+}
+
+.hidden {
+    display: none !important;
+}

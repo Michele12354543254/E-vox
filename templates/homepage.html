@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang = "it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Sito web per rappresentanti di Istituto</title>
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/button.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/titolo.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/navbar.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/background.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/text_input.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/success.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/error.css') }}">  
+        <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/info.css') }}">
+        
+        <script src="{{url_for('static', filename='js/flash.js')}}"></script>
+    </head>
+
+    <body>
+    <!-- Navbar -->
+    <div class="striscia">
+        <div class="navbar" id="navbar">
+            <div class="nav-left">
+                <img src="{{ url_for('static', filename='img/logo1.png') }}" class="nav-logo" alt="logo">
+                <div class="nav-overlay-text">E-VOX</div>
+            </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('candidates') }}">Candidati</a>
+        <a href="{{ url_for('risultati') }}">Risultati</a>
+    </div>
+</div>
+
+            <!-- Pulsante hamburger -->
+            <button class="hamburger" onclick="toggleMenu()">☰</button>
+        </div>
+    </div>
+
+    <!-- Menu mobile a comparsa -->
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="{{ url_for('candidates') }}">Candidati</a>
+        <a href="{{ url_for('risultati') }}">Risultati</a>
+    </div>
+
+    <a href = "{{ url_for('homepage') }}">
+        <img src="{{url_for('static', filename='img/logo2.png')}}" class="word-cloud" alt="immagine non caricata">
+    </a>
+    <script>
+function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    const navbar = document.getElementById("navbar");
+
+    menu.classList.toggle("open");
+
+    // Se menu aperto, aggiungi sfondo blu alla navbar
+    if (menu.classList.contains("open")) {
+        navbar.classList.add("with-background");
+    } else {
+        navbar.classList.remove("with-background");
+    }
+}
+</script>
+
+
+</body>
+
+
+</html>

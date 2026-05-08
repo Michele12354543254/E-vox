@@ -1,0 +1,26 @@
+.successo-box {
+    position: relative;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 10px 30px 10px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;  /* separazione tra box */
+}
+.successo-box .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #104d1eff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.successo-box .close-btn:hover {
+    color: #0a3313ff; /* un rosso più scuro al passaggio */
+}

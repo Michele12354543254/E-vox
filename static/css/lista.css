@@ -1,0 +1,90 @@
+@keyframes glassShine {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.box-lista {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px;
+    width: 90%;
+    max-width: 450px;
+    min-height: 300px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* effetto luce "riflesso" */
+.box-lista::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        #69b5c26e 10%,
+        #887ee05d 30%,
+        #dad5dc 100%
+    );
+    background-size: 200% 200%;
+    animation: glassShine 8s linear infinite alternate;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* effetto hover */
+.box-lista:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Lista */
+.lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista li {
+    margin: 8px 0;
+    padding: 5px;
+    border-radius: 8px;
+    font-family: 'Satoshi', sans-serif; 
+    text-align: center;
+    font-size: 25px;
+    color: white;
+    background: none;
+    backdrop-filter: none;
+}
+
+/* Container generale */
+.container-liste {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 20px;
+    background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .box-lista {
+        width: 95%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .lista li {
+        font-size: 16px;
+    }
+}

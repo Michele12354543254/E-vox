@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Risultato elezione dei rappresentanti di istituto</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/titolo.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/background.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/text_input.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/success.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/error.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/info.css') }}">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .titolo-ris {
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        #graficoVincitori {
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="striscia">
+    <div class="navbar" id="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='img/logo1.png') }}" class="nav-logo" alt="logo">
+            <div class="nav-overlay-text">E-VOX</div>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('homepage') }}">Homepage</a>
+            <a href="{{ url_for('candidates') }}">Candidati</a>
+            <a href="{{ url_for('risultati') }}">Risultati</a>
+        </div>
+    </div>
+
+    <!-- Pulsante hamburger -->
+    <button class="hamburger" id="hamburgerBtn">☰</button>
+</div>
+
+<!-- Menu mobile -->
+<div id="mobileMenu" class="mobile-menu">
+    <a href="{{ url_for('homepage') }}">Homepage</a>
+    <a href="{{ url_for('candidates') }}">Candidati</a>
+    <a href="{{ url_for('risultati') }}">Risultati</a>
+</div>
+
+<!-- Titolo -->
+<div class="titolo-ris">
+    <h1>I nuovi rappresentanti sono:</h1>
+</div>
+
+<!-- Grafico -->
+<canvas id="graficoVincitori" class="vincitori"></canvas>
+
+<!-- Dati per il grafico (JSON, non eseguibile) -->
+<script id="chart-data" type="application/json">
+{
+    "nomi": {{ nomi|tojson }},
+    "voti": {{ voti|tojson }}
+}
+</script>
+
+<!-- Librerie -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Script del sito -->
+<script src="{{ url_for('static', filename='js/risultato.js') }}"></script>
+<script src="{{ url_for('static', filename='js/togglemenu.js') }}"></script>
+<script src="{{ url_for('static', filename='js/flash.js') }}"></script>
+
+</body>
+</html>

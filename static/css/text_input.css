@@ -1,0 +1,66 @@
+.form-container {
+    width: 90%;                  /* larghezza flessibile per mobile */
+    max-width: 400px;            /* massimo su desktop */
+    margin: 50px auto;            /* centrato orizzontalmente */
+    padding: 30px 20px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Campi input personalizzati */
+.text_input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Satoshi', sans-serif;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.text_input:focus {
+    background-color: #d0e8f5;
+    box-shadow: 0 4px 12px rgba(88, 160, 200, 0.5);
+    outline: none;
+}
+
+.text_input::placeholder {
+    color: #999;
+    font-style: normal;
+}
+
+/* Versione errore */
+.text_input.error {
+    border: 1px solid #f5c6cb;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Versione successo */
+.text_input.success {
+    border: 1px solid #c3e6cb;
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* Media query per smartphone */
+@media (max-width: 600px) {
+    .form-container {
+        padding: 20px 15px;       /* meno padding su mobile */
+    }
+
+    .text_input {
+        font-size: 14px;           /* font leggermente più piccolo */
+        padding: 10px 12px;        /* input più compatti */
+    }
+}

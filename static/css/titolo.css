@@ -1,0 +1,116 @@
+@import url('fonts/Satoshi_Complete.css');
+
+/* Titolo principale */
+.titolo {
+    text-align: center;
+    padding: 70px 10px 20px 10px;  /* padding laterale per mobile */
+    color: #ffffff; /* navy */
+    font-family: 'Satoshi', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* Titolo risultati */
+.titolo-ris {
+    text-align: center;
+    padding: 70px 10px 20px 10px;
+    color: #ffffff;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* titolo lista*/
+.titolo-lista {
+    font-family: 'Satoshi', sans-serif;
+    text-align: center;
+    font-size: 30px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Testo principale */
+/* Testo principale */
+.testo {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #ffffff;
+    text-align: justify;          /* distribuisce meglio il testo */
+    white-space: normal;          /* evita che stia tutto su una riga */
+    overflow-wrap: break-word;    /* spezza le parole troppo lunghe */
+    word-wrap: break-word;        /* compatibilità */
+    margin: 0 auto;               /* centrato */
+    max-width: 900px;             /* limite di larghezza su desktop */
+    padding: 0 20px;              /* padding orizzontale sicuro */
+}
+.testo-login{
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: #b0abab;
+    text-align: justify;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.testo-lista{
+    font-family: "Satoshi", sans-serif;
+    color: white;
+}
+
+/* Media query per schermi piccoli (mobile) */
+@media (max-width: 600px) {
+
+}
+
+/* Elenchi puntati e numerati */
+.testo ul, .testo ol {
+    padding-left: 30px;
+    margin: 10px 0;
+}
+
+.testo ul {
+    list-style-type: disc;
+}
+
+.testo ol {
+    list-style-type: decimal;
+}
+
+.testo li {
+    margin: 5px 0;
+}
+
+/* Grassetto e corsivo */
+.testo strong {
+    font-weight: 700;
+}
+.testo em {
+    font-style: italic;
+}
+
+/* Media query per schermi piccoli (mobile) */
+@media (max-width: 600px) {
+    .titolo {
+        font-size: 28px;
+        padding: 50px 10px 15px 10px;
+    }
+    .titolo-ris {
+        font-size: 24px;
+        padding: 50px 10px 15px 10px;
+    }
+    .testo {
+        font-size: 16px;
+        line-height: 1.4;
+        padding: 0 15px;   /* padding più stretto per telefoni */
+    }
+    .testo ul, .testo ol {
+        padding-left: 20px;
+    }
+}

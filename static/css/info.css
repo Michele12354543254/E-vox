@@ -1,0 +1,26 @@
+.info-box {
+    position: relative;
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+    padding: 10px 30px 10px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+.info-box .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #0c5460;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.info-box .close-btn:hover {
+    color: #09424dff; /* un rosso più scuro al passaggio */
+}

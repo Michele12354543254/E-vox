@@ -1,0 +1,51 @@
+.button-container {
+    display: flex;
+    flex-wrap: wrap;         /* va a capo se lo spazio non basta */
+    justify-content: center; /* centra i bottoni orizzontalmente */
+    gap: 10px;       
+    padding-top: 20px;
+}
+
+.button {
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.2rem;          /* usa rem invece di px per scalare meglio */
+    background-color: #037286;
+    color: #ffffff;
+    padding: 15px 25px;         /* leggermente più piccolo per mobile */
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 120px;           /* larghezza minima per coerenza */
+    text-align: center;
+}
+.buttonBack{
+    display: block;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.2rem; /*uso rem invece di px per scalare meglio*/
+    background-color: #037286;
+    color: white;
+    padding: 15px 25px; /*leggermente più piccolo per mobile*/
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 120px; /*larghezza minima per coerenza*/
+    text-align: center;
+
+}
+.btnHidden{
+    display: none;
+}
+.button:hover {
+    background-color: #035c6b;
+}
+
+/* Media query per smartphone */
+@media (max-width: 600px) {
+    .button {
+        font-size: 1rem;        /* riduce il testo su schermi piccoli */
+        padding: 10px 20px;     /* bottoni più compatti */
+        min-width: 100px;       /* più stretti per non uscire dallo schermo */
+    }
+}
