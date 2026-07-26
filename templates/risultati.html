@@ -50,16 +50,19 @@
         </div>
     </div>
 
-    <!-- Pulsante hamburger -->
-    <button class="hamburger" id="hamburgerBtn">☰</button>
-</div>
+    <!-- Hamburger -->
+            <button class="hamburger" id="hamburger">
+                ☰
+            </button>
 
-<!-- Menu mobile -->
-<div id="mobileMenu" class="mobile-menu">
-    <a href="{{ url_for('homepage') }}">Homepage</a>
-    <a href="{{ url_for('candidates') }}">Candidati</a>
-    <a href="{{ url_for('risultati') }}">Risultati</a>
-</div>
+        </div>
+    </div>
+
+    <!-- Menu laterale mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="{{ url_for('candidates') }}">Candidati</a>
+        <a href="{{ url_for('risultati') }}">Risultati</a>
+    </div>
 
 <!-- Titolo -->
 <div class="titolo-ris">

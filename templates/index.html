@@ -35,14 +35,16 @@
     </div>
 </div>
 
-            <!-- Pulsante hamburger -->
-            <button class="hamburger">☰</button>
+<!-- Hamburger -->
+            <button class="hamburger" id="hamburger">
+                ☰
+            </button>
+
         </div>
     </div>
 
-    <!-- Menu mobile a comparsa -->
-    <div id="mobileMenu" class="mobile-menu">
-        <a href="{{url_for('homepage')}}">Homepage</a>
+    <!-- Menu laterale mobile -->
+    <div class="mobile-menu" id="mobileMenu">
         <a href="{{ url_for('candidates') }}">Candidati</a>
         <a href="{{ url_for('risultati') }}">Risultati</a>
     </div>
@@ -61,13 +63,7 @@
     </div>
 
     <!-- Titolo e descrizione -->
-    <h1 class="titolo">Elezioni dei rappresentanti</h1>
-    <div class="con-box">
-        <div class="testo">
-            In questo sito puoi conoscere i candidati, esprimere il tuo voto in modo semplice e sicuro e consultare i risultati aggiornati in tempo reale con tabelle e grafici intuitivi.
-        </div>
-    </div>
-
+    <h1 class="titolo">Prima di votare accedi o registrati</h1>
     <div class="contenitore">
         <div class="overlay-strip"></div>
 
@@ -113,5 +109,6 @@
                 </div>
             </form>
         </div>
+    </div>
 </body>
 </html>

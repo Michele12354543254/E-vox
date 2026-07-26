@@ -35,15 +35,16 @@
         <a href="{{ url_for('risultati') }}">Risultati</a>
     </div>
 </div>
+<!-- Hamburger -->
+            <button class="hamburger" id="hamburger">
+                ☰
+            </button>
 
-            <!-- Pulsante hamburger -->
-            <button class="hamburger" onclick="toggleMenu()">☰</button>
         </div>
     </div>
 
-    <!-- Menu mobile a comparsa -->
-    <div id="mobileMenu" class="mobile-menu">
-        <a href="{{url_for('homepage')}}">Homepage</a>
+    <!-- Menu laterale mobile -->
+    <div class="mobile-menu" id="mobileMenu">
         <a href="{{ url_for('candidates') }}">Candidati</a>
         <a href="{{ url_for('risultati') }}">Risultati</a>
     </div>

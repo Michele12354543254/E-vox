@@ -6,7 +6,7 @@
     padding: 70px 10px 20px 10px;  /* padding laterale per mobile */
     color: #ffffff; /* navy */
     font-family: 'Satoshi', sans-serif;
-    font-size: 36px;
+    font-size: 56px;
     font-weight: 700;
 }
 
@@ -28,6 +28,16 @@
     color: white;
     font-weight: bold;
 }
+/* titolo schermata iniziale*/
+.titolo-homepage {
+    text-align: left;
+    margin-left: 5%;
+    padding: 70px 10px 20px 10px;  /* padding laterale per mobile */
+    color: #ffffff; 
+    font-family: 'Satoshi', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+}
 
 /* Testo principale */
 /* Testo principale */
@@ -43,6 +53,20 @@
     word-wrap: break-word;        /* compatibilità */
     margin: 0 auto;               /* centrato */
     max-width: 900px;             /* limite di larghezza su desktop */
+    padding: 0 20px;              /* padding orizzontale sicuro */
+}
+.testo-homepage {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.5;
+    color: #ffffff;
+    text-align: left;         
+    margin-left: 5%;
+    white-space: normal;          /* evita che stia tutto su una riga */
+    overflow-wrap: break-word;    /* spezza le parole troppo lunghe */
+    word-wrap: break-word;        /* compatibilità */
+    max-width: 600px;             /* limite di larghezza su desktop */
     padding: 0 20px;              /* padding orizzontale sicuro */
 }
 .testo-login{
@@ -96,7 +120,7 @@
 }
 
 /* Media query per schermi piccoli (mobile) */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .titolo {
         font-size: 28px;
         padding: 50px 10px 15px 10px;
@@ -113,4 +137,29 @@
     .testo ul, .testo ol {
         padding-left: 20px;
     }
+    .titolo-homepage {
+        font-size: 34px;
+        margin-left: 20px;
+        margin-right:20px;
+        padding-top:40px;
+    }
+    .testo-homepage{
+        font-size:20px;
+        margin-left:20px;
+        margin-right:20px;
+        max-width:none;
+        padding:0;
+    }
+}
+@media screen and (max-width:480px){
+
+    .titolo-homepage{
+        font-size:28px;
+    }
+
+    .testo-homepage{
+        font-size:18px;
+        line-height:1.6;
+    }
+
 }

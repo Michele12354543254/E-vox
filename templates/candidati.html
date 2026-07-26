@@ -15,9 +15,6 @@
     <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/error.css') }}">  
     <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='css/info.css') }}">
     
-    <script src="{{url_for('static', filename='js/flash.js')}}"></script>
-    <script src="{{ url_for('static', filename='js/togglemenu.js') }}"></script>
-
     <title>Elenco candidati a rappresentanti d'Istituto</title>
 
 </head>
@@ -30,24 +27,26 @@
                 <div class="nav-overlay-text">E-VOX</div>
             </div>
 
-    <div class="nav-links">
-        <a href="{{url_for('homepage')}}">Homepage</a>
-        <a href="{{ url_for('candidates') }}">Candidati</a>
-        <a href="{{ url_for('risultati') }}">Risultati</a>
-    </div>
-</div>
+            <div class="nav-links">
+                <a href="{{url_for('homepage')}}">Login</a>
+                <a href="{{ url_for('candidates') }}">Candidati</a>
+                <a href="{{ url_for('risultati') }}">Risultati</a>
+            </div>
 
-            <!-- Pulsante hamburger -->
-            <button class="hamburger" onclick="toggleMenu()">☰</button>
+<!-- Hamburger -->
+            <button class="hamburger" id="hamburger">
+                ☰
+            </button>
+
         </div>
     </div>
 
-    <!-- Menu mobile a comparsa -->
-    <div id="mobileMenu" class="mobile-menu">
-        <a href="{{url_for('homepage')}}">Homepage</a>
+    <!-- Menu laterale mobile -->
+    <div class="mobile-menu" id="mobileMenu">
         <a href="{{ url_for('candidates') }}">Candidati</a>
         <a href="{{ url_for('risultati') }}">Risultati</a>
     </div>
+
     <h1 class="titolo">CANDIDATI</h1>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -74,7 +73,7 @@
                                 {% if lista == id_lista %}
                                     <li>
                                         <div class="candidati">
-                                                <a class="testo-lista" href="{{ url_for('candidato', nome=NAME, programma=PROGRAM) }}">{{ NAME }}</a>
+                                            <a class="testo-lista" href="{{ url_for('candidato', nome=NAME, programma=PROGRAM) }}">{{ NAME }}</a>
                                         </div>
                                     </li>
                                 {% endif %}
@@ -108,10 +107,15 @@
                     </div>
                 {% endfor %}
             </div>
+
             <div class="button-container">
                 <button class="button" type="submit">Invia voto</button>
             </div>
         {% endif %}
     </form>
+
+    <script src="{{url_for('static', filename='js/flash.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/togglemenu.js') }}"></script>
+
 </body>
 </html>

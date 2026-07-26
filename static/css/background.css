@@ -7,7 +7,7 @@
 html, body {
     width: 100%;
     min-height: 100vh;
-    background: linear-gradient(to top right, #037286 0%, #0c0365 50%, #5a0192 100%);
+    background: radial-gradient(circle at -7.92% 9.44%, #04125e 0, #072b55 50%, #000b18 100%);
     font-family: Arial, sans-serif;
 }
 
@@ -31,16 +31,16 @@ html, body {
 
 .word-cloud {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 55%;
+    left: 70%;
     transform: translate(-50%, -50%);
     display: flex;
     justify-content: center;
     align-items: center;
 
     /* dimensioni flessibili */
-    width: 60vw;
-    height: 60vw;
+    width: 50vw;
+    height: 50vw;
     max-width: 900px;
     max-height: 900px;
 }
@@ -55,7 +55,12 @@ html, body {
 /* Ottimizzazione per telefono */
 @media (max-width: 600px) {
     .word-cloud {
+        position: static;
+        transform: none;
+        display: block;
         width: 80vw;
         height: 80vw;
+        margin: 40px auto 0 auto;
+
     }
 }
